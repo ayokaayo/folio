@@ -5,7 +5,7 @@
  * the current tweak values.
  */
 
-export type Author = 'claude' | 'codex' | 'together' | 'baseline'
+export type Author = 'claude' | 'codex' | 'gemini' | 'together' | 'baseline'
 
 export type ParamValue = number | string | boolean
 

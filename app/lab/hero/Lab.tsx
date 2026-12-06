@@ -18,7 +18,7 @@ import type { Param, ParamValue, VariantProps } from './types'
  * so viewport media queries behave as they would on that device.
  */
 
-const AUTHOR_LABEL = { baseline: 'Live today', claude: 'Claude', codex: 'Codex Astra', together: 'Claude × Codex' }
+const AUTHOR_LABEL = { baseline: 'Live today', claude: 'Claude', codex: 'Codex Astra', gemini: 'Gemini', together: 'Claude × Codex' }
 const WIDTHS = ['full', '1280', '1024', '768', '375']
 
 function parseValue(param: Param, raw: string | null): ParamValue {

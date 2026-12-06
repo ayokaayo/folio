@@ -22,10 +22,14 @@ import { NAV_ITEMS } from '@/lib/constants'
  */
 const X_CENTER = '12px 12px'
 
-function HamburgerIcon({ open }: { open: boolean }) {
+function HamburgerIcon({ open, dark }: { open: boolean; dark?: boolean }) {
   return (
     <svg
-      className="w-6 h-6 text-text-secondary transition-colors duration-150 group-hover:text-text-primary"
+      className={`w-6 h-6 transition-colors duration-150 ${
+        dark
+          ? 'text-white/80 group-hover:text-white'
+          : 'text-text-secondary group-hover:text-text-primary'
+      }`}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -88,9 +92,19 @@ export default function Navigation() {
   // with the backdrop once the page scrolls. Keyboard focus on a link reveals the bar at once, so no
   // one tabs into an invisible link.
   const [linkFocus, setLinkFocus] = useState(false)
+  const [darkHero, setDarkHero] = useState(false)
+  useEffect(() => {
+    const root = document.documentElement
+    const sync = () => setDarkHero(root.dataset.heroTheme === 'dark')
+    sync()
+    const mo = new MutationObserver(sync)
+    mo.observe(root, { attributes: true, attributeFilter: ['data-hero-theme'] })
+    return () => mo.disconnect()
+  }, [])
   const onHome = pathname === '/'
   const barShown = scrolled || isMobileMenuOpen || (onHome && linkFocus)
   const linksHidden = onHome && !barShown
+  const overDark = darkHero && !barShown
 
   // Close mobile menu on ESC key
   useEffect(() => {
@@ -140,7 +154,13 @@ export default function Navigation() {
               className="flex items-center gap-3 group"
               aria-label="Miguel Angelo home"
             >
-              <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-border-subtle group-hover:border-accent transition-colors duration-200 relative">
+              <div
+                className={`w-10 h-10 rounded-full overflow-hidden border-2 transition-colors duration-200 relative ${
+                  overDark
+                    ? 'border-white/25 group-hover:border-[#7BE2B8]'
+                    : 'border-border-subtle group-hover:border-accent'
+                }`}
+              >
                 <ImageWithLoader
                   src="/cv/MAF.jpg"
                   alt="Miguel Angelo"
@@ -169,7 +189,11 @@ export default function Navigation() {
                     key={item.href}
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
-                    className="group relative font-mono text-label font-medium uppercase tracking-wide text-text-secondary hover:text-text-primary transition-colors duration-200"
+                    className={`group relative font-mono text-label font-medium uppercase tracking-wide transition-colors duration-200 ${
+                      overDark
+                        ? 'text-white/75 hover:text-white'
+                        : 'text-text-secondary hover:text-text-primary'
+                    }`}
                   >
                     {item.name}
                     <span
@@ -193,7 +217,7 @@ export default function Navigation() {
               aria-controls="mobile-nav-panel"
             >
               <span className="pointer-events-none">
-                <HamburgerIcon open={isMobileMenuOpen} />
+                <HamburgerIcon open={isMobileMenuOpen} dark={overDark} />
               </span>
             </button>
           </div>

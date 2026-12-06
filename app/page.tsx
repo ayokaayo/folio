@@ -15,7 +15,7 @@ import { useMemo } from 'react'
 import CaseStudyCard from '@/components/CaseStudyCard'
 import ProjectCard from '@/components/ProjectCard'
 import { GridRow } from '@/components/ExposedGrid'
-import SignalHero from '@/components/hero/signal/SignalHero'
+import HomePrismHero from '@/components/hero/prism/HomePrismHero'
 import MillimetricPaper from '@/components/MillimetricPaper'
 import GridLabel, { GridLabelMuted } from '@/components/GridLabel'
 import GridCta from '@/components/GridCta'
@@ -42,8 +42,8 @@ export default function Home() {
 
   return (
     <main id="main-content">
-      {/* HERO: signal title sequence behind server-rendered copy (components/hero/signal) */}
-      <SignalHero />
+      {/* HERO: randomized 50/50 A/B between Singularity (Lensing) and Bio / Synthetic (components/hero/prism) */}
+      <HomePrismHero />
 
       {/* PROJECTS & SELECTED WORKS - Single continuous millimetric grid */}
       <section className="relative" style={{ paddingTop: '64px', paddingBottom: '96px' }}>

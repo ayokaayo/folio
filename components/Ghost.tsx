@@ -112,18 +112,23 @@ function FixedColumns() {
 export function GhostHome() {
   return (
     <main id="main-content" aria-busy="true">
-      {/* The signal hero (components/hero/signal): its title is drawn by the canvas, so only the foot has a ghost. */}
-      <section className="relative" style={{ minHeight: 'calc(clamp(560px, 74vh, 780px) + 80px)' }}>
-        <div className="lattice absolute inset-x-0 bottom-16 flex flex-col items-start gap-6">
-          <div className="md:w-[round(calc((100%-11*16px)/12*7+6*16px),1px)]">
-            <p className="font-mono text-[17px] md:text-subhead leading-[1.3]">
-              <Words>{`${HERO_COPY.headline[1]}.`}</Words>
+      {/* Dark prism hero skeleton (components/hero/prism) */}
+      <section className="relative" style={{ background: '#040A0B', minHeight: 'calc(clamp(620px, 84vh, 840px) + 80px)' }}>
+        <div className="lattice flex flex-col justify-center min-h-[calc(clamp(620px,84vh,840px)+80px)] pt-32 pb-20 lg:pt-36 lg:pb-24">
+          <div className="w-full lg:w-[round(calc((100%-11*16px)/12*7+6*16px),1px)] opacity-20">
+            <span className="ghost inline-block rounded-full mb-7" style={{ width: 224, height: 26 }} />
+            <p className="font-mono text-[clamp(32px,3.9vw,54px)] leading-[1.08]">
+              <Words>Intelligent</Words>
+              <br />
+              <Words>Systems Designer.</Words>
             </p>
-            <p className="mt-2 font-mono text-[14px] md:text-[15px] leading-[1.5]">
+            <p className="mt-6 font-mono text-[14px] md:text-[15px] leading-[1.65]">
+              <Words>{`${HERO_COPY.headline[1]}.`}</Words>
+              <br className="hidden lg:block" />{' '}
               <Words>{HERO_COPY.subhead[0]}</Words>
             </p>
+            <span className="ghost inline-block rounded-full mt-9" style={{ width: 148, height: 42 }} />
           </div>
-          <span className="ghost cta-2col inline-block rounded" style={{ height: 40 }} />
         </div>
       </section>
       <section className="relative" style={{ paddingTop: 64, paddingBottom: 96 }}>

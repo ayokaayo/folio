@@ -17,6 +17,7 @@ export type AnalyticsEvent =
   | 'live_product_click'
   | 'proof_open'
   | 'hero_play'
+  | 'hero_ab_view'
   | 'not_found'
   | 'contact_open' // the footer form unfolded, once per page view; no properties
   | 'contact_sent'
