@@ -44,7 +44,7 @@ export const SITE = {
   EMAIL: 'hi@miguelangelo.tech',
   LINKEDIN: 'https://linkedin.com/in/ferreiramiguelangelo',
   // New file name so link previews (WhatsApp, LinkedIn) fetch the new image instead of a cached one.
-  OG_IMAGE: '/img/og-singularity-teal-v2-2026-12.jpg',
+  OG_IMAGE: '/img/og-singularity-b-2026-12.jpg',
   // 🎨 Design inspiration credit: This portfolio's aesthetic was inspired by thoughtful minimalism
   // and clean typography. Sometimes the best designs come from appreciating great work and making it your own.
 } as const
