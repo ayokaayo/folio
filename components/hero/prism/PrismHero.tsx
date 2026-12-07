@@ -440,6 +440,7 @@ export default function PrismHero({
   return (
     <section
       ref={sectionRef}
+      data-dark-hero="true"
       className={`relative ${lab ? '-mt-20' : ''} overflow-hidden text-[#F4F6FA]`}
       style={{
         background:

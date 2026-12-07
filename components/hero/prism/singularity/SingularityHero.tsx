@@ -407,6 +407,7 @@ export default function SingularityHero({ values, reducedMotion: forcedReduced, 
   return (
     <section
       ref={sectionRef}
+      data-dark-hero="true"
       className={`relative ${lab ? '-mt-20' : ''} overflow-hidden text-[#F4F6FA]`}
       style={{
         background: glFailed ? 'radial-gradient(ellipse at 60% 30%, #243850 0%, #091322 48%, #04070D 100%)' : '#04070D',
