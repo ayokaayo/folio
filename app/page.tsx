@@ -8,7 +8,7 @@
  * MONO EDITION:
  * - All typography: IBM Plex Mono
  * - Accent: site accent token (--accent), blue or sage
- * - Hero: signal title sequence (components/hero/signal)
+ * - Hero: Singularity v2 (components/hero/prism/singularity)
  */
 
 import { useMemo } from 'react'
@@ -42,7 +42,7 @@ export default function Home() {
 
   return (
     <main id="main-content">
-      {/* HERO: randomized 50/50 A/B between Singularity (Lensing) and Bio / Synthetic (components/hero/prism) */}
+      {/* HERO: Singularity v2 */}
       <HomePrismHero />
 
       {/* PROJECTS & SELECTED WORKS - Single continuous millimetric grid */}
