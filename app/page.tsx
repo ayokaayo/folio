@@ -42,7 +42,7 @@ export default function Home() {
 
   return (
     <main id="main-content">
-      {/* HERO: Singularity v2 */}
+      {/* HERO: Singularity lensing (components/hero/prism) */}
       <HomePrismHero />
 
       {/* PROJECTS & SELECTED WORKS - Single continuous millimetric grid */}

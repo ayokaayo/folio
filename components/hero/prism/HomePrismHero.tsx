@@ -1,8 +1,8 @@
 'use client'
 
-import SingularityHero from './singularity/SingularityHero'
+import PrismHero from './PrismHero'
 
-/** The public home page always uses Singularity v2; other variants remain in the lab. */
+/** The public home page uses the v1 Singularity lensing hero; other variants remain in the lab. */
 export default function HomePrismHero() {
-  return <SingularityHero />
+  return <PrismHero mode="singularity" />
 }

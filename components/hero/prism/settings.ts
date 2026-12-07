@@ -59,8 +59,8 @@ export const OPTICAL_SETTINGS: PrismValues = {
 export const SINGULARITY_SETTINGS: PrismValues = {
   palette: 'sage-prism',
   charset: 'prism',
-  cellSize: 12,
-  asciiIntensity: 1.4,
+  cellSize: 15,
+  asciiIntensity: 1.45,
   prismGlow: 1.05,
   backlight: 0.58,
   lensMass: 1.0,
