@@ -9,6 +9,7 @@ import { meta as prismPortraitPrism } from './variants/prism-portrait-prism/meta
 import { meta as prismOptical } from './variants/prism-optical/meta'
 import { meta as prismSingularity } from './variants/prism-singularity/meta'
 import { meta as prismConfluence } from './variants/prism-confluence/meta'
+import { meta as prismSingularityV2 } from './variants/prism-singularity-v2/meta'
 
 /**
  * Gallery order. Metas load eagerly (tiny); components load lazily so a heavy
@@ -29,4 +30,5 @@ export const REGISTRY: RegistryEntry[] = [
   { meta: prismOptical, load: () => import('./variants/prism-optical') },
   { meta: prismSingularity, load: () => import('./variants/prism-singularity') },
   { meta: prismConfluence, load: () => import('./variants/prism-confluence') },
+  { meta: prismSingularityV2, load: () => import('./variants/prism-singularity-v2') },
 ]

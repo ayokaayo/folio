@@ -12,6 +12,7 @@
 import { useEffect, useState } from 'react'
 import { track } from '@/lib/analytics'
 import PrismHero from './PrismHero'
+import SingularityHero from './singularity/SingularityHero'
 
 type HomeVariant = 'singularity' | 'confluence'
 
@@ -36,5 +37,7 @@ export default function HomePrismHero() {
     track('hero_ab_view', { variant: chosen })
   }, [])
 
-  return <PrismHero mode={variant ?? 'singularity'} suppressCanvas={variant === null} />
+  // Singularity is v2 (accretion trail, bursts, hole above the copy on phones); v1 stays in the lab.
+  if (variant === 'confluence') return <PrismHero mode="confluence" />
+  return <SingularityHero suppressCanvas={variant === null} />
 }
