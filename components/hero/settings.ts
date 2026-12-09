@@ -35,7 +35,7 @@ export const HERO_SETTINGS: HeroValues = {
   inkAlpha: 0.33,
   angle: 44,
   copyFade: 0.32,
-  paper: '#F7F5F0',
+  paper: '@bg-primary',
   // Copy and highlights
   headInk: 'accent',
   subInk: 'accent',

@@ -29,6 +29,7 @@ import {
   type PrismValues,
 } from './settings'
 import { TRAIL_LEN, fragment, vertex } from './shader'
+import { placeSingularity } from './layout'
 
 const MODE_INDEX: Record<PrismMode, number> = {
   portrait: 0,
@@ -95,6 +96,7 @@ export default function PrismHero({
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const probeRef = useRef<HTMLDivElement>(null)
+  const copyRef = useRef<HTMLDivElement>(null)
   const active = useActive(sectionRef)
 
   const [paused, setPaused] = useState(false)
@@ -180,7 +182,7 @@ export default function PrismHero({
       echo: U('uEcho'),
       beamAngle: U('uBeamAngle'),
       dispersion: U('uDispersion'),
-      lensMass: U('uLensMass'),
+      singularity: U('uSingularity'),
       frontier: U('uFrontier'),
       grain: U('uGrain'),
       grid: U('uGrid'),
@@ -255,11 +257,13 @@ export default function PrismHero({
     let height = 1
     let dpr = 1
     let originX = 16
+    let copyTop = 320
 
     const measure = () => {
       const rect = section.getBoundingClientRect()
       width = Math.max(1, rect.width)
       height = Math.max(1, rect.height)
+      copyTop = copyRef.current ? copyRef.current.getBoundingClientRect().top - rect.top : 320
       dpr = cappedDpr(2)
       const pw = Math.round(width * dpr)
       const ph = Math.round(height * dpr)
@@ -281,6 +285,8 @@ export default function PrismHero({
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(section)
+    if (copyRef.current) ro.observe(copyRef.current)
+    document.fonts?.ready.then(() => { if (alive) measure() })
 
     const onMove = (e: PointerEvent) => {
       const rect = section.getBoundingClientRect()
@@ -398,7 +404,8 @@ export default function PrismHero({
       gl.uniform1f(loc.echo, Number(v.echoStrength ?? 0.85))
       gl.uniform1f(loc.beamAngle, Number(v.beamAngle ?? 0.14))
       gl.uniform1f(loc.dispersion, Number(v.dispersion ?? 1.0))
-      gl.uniform1f(loc.lensMass, Number(v.lensMass ?? 1.0))
+      const hole = placeSingularity(width, height, copyTop, Number(v.lensMass ?? 1.0))
+      gl.uniform3f(loc.singularity, hole.x, hole.y, hole.radius)
       gl.uniform1f(loc.frontier, Number(v.frontier ?? 0.62))
       gl.uniform1f(loc.grain, Number(v.grain ?? 0.115))
       gl.uniform1f(loc.grid, Number(v.grid ?? 0.18))
@@ -441,7 +448,7 @@ export default function PrismHero({
     <section
       ref={sectionRef}
       data-dark-hero="true"
-      className={`relative ${lab ? '-mt-20' : ''} overflow-hidden text-[#F4F6FA]`}
+      className={`relative ${lab ? '-mt-20' : ''} ${mode === 'singularity' ? 'singularity-hero' : ''} overflow-hidden text-[#F4F6FA]`}
       style={{
         background:
           glFailed
@@ -465,7 +472,9 @@ export default function PrismHero({
         className="absolute inset-0 pointer-events-none lg:hidden"
         style={{
           background:
-            'linear-gradient(180deg, rgba(4,7,13,0.48) 0%, rgba(4,7,13,0.52) 48%, rgba(4,7,13,0.72) 100%)',
+            mode === 'singularity'
+              ? 'linear-gradient(180deg, rgba(4,7,13,0.08) 0%, rgba(4,7,13,0.12) 30%, rgba(4,7,13,0.65) 55%, rgba(4,7,13,0.72) 100%)'
+              : 'linear-gradient(180deg, rgba(4,7,13,0.48) 0%, rgba(4,7,13,0.52) 48%, rgba(4,7,13,0.72) 100%)',
         }}
         aria-hidden
       />
@@ -477,12 +486,13 @@ export default function PrismHero({
 
       {/* Main Hero Content Layer (12-column lattice) */}
       <div
-        className="relative z-10 lattice flex flex-col justify-between min-h-[calc(clamp(620px,84vh,840px)+80px)] pt-32 pb-20 lg:pt-36 lg:pb-24"
+        className="prism-content relative z-10 lattice flex flex-col justify-between min-h-[calc(clamp(620px,84vh,840px)+80px)] pt-32 pb-20 lg:pt-36 lg:pb-24"
         style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
       >
-        <div className="my-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12 lg:gap-8">
+        <div className="prism-copy-layout my-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12 lg:gap-8">
           {/* Left Copy Column: wider breathing room when right column is hidden */}
           <div
+            ref={copyRef}
             className={
               rightCol === 'off'
                 ? 'w-full lg:w-[round(calc((100%-11*16px)/12*8+7*16px),1px)]'

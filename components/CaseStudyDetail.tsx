@@ -697,13 +697,13 @@ export default function CaseStudyDetail({
           {getLearnedInsight() && (
             <div className="relative mt-8 pt-4">
               <div 
-                className="bg-[#FFF9C4] p-6 transform rotate-[-1.5deg] border border-[#FDD835]/30"
+                className="bg-[var(--note-bg)] text-[var(--note-text)] p-6 transform rotate-[-1.5deg] border border-[var(--note-border)]"
                 style={{
                   boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02)',
                 }}
               >
-                <p className="font-semibold text-text mb-2">Strategic Insight:</p>
-                <p className="text-text/90 leading-relaxed text-lg">{renderFormattedText(getLearnedInsight())}</p>
+                <p className="font-semibold mb-2">Strategic Insight:</p>
+                <p className="leading-relaxed text-lg">{renderFormattedText(getLearnedInsight())}</p>
               </div>
             </div>
           )}

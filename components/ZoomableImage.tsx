@@ -209,7 +209,7 @@ export default function ZoomableImage({ src, alt, caption }: ZoomableImageProps)
     <figure className="w-full">
       <div
         ref={containerRef}
-        className={`relative w-full overflow-hidden border bg-white ${isActive ? 'border-accent' : 'border-text/10'}`}
+        className={`relative w-full overflow-hidden border bg-bg-surface ${isActive ? 'border-accent' : 'border-text/10'}`}
         style={{
           aspectRatio: isLoaded && imageSize.width > 0
             ? `${imageSize.width} / ${imageSize.height}`
@@ -260,7 +260,7 @@ export default function ZoomableImage({ src, alt, caption }: ZoomableImageProps)
             className="md:hidden absolute inset-0 z-20 flex items-center justify-center bg-black/0 active:bg-black/5 transition-colors"
             aria-label="Tap to enable pan and zoom"
           >
-            <span className="px-4 py-2 bg-white/95 backdrop-blur-sm rounded-full shadow-lg border border-text/10 text-sm font-medium text-text/70 flex items-center gap-2">
+            <span className="px-4 py-2 bg-bg-surface/95 backdrop-blur-sm rounded-full shadow-lg border border-text/10 text-sm font-medium text-text/70 flex items-center gap-2">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
               </svg>
@@ -273,7 +273,7 @@ export default function ZoomableImage({ src, alt, caption }: ZoomableImageProps)
         {isLoaded && isActive && (
           <button
             onClick={deactivateTouch}
-            className="md:hidden absolute top-3 right-3 z-30 p-2 bg-white/95 backdrop-blur-sm rounded-full shadow-lg border border-accent"
+            className="md:hidden absolute top-3 right-3 z-30 p-2 bg-bg-surface/95 backdrop-blur-sm rounded-full shadow-lg border border-accent"
             aria-label="Exit pan mode"
           >
             <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -284,7 +284,7 @@ export default function ZoomableImage({ src, alt, caption }: ZoomableImageProps)
 
         {/* Controls */}
         {isLoaded && (
-          <div className={`absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/95 backdrop-blur-sm rounded-full px-3 py-2 shadow-lg border ${isActive ? 'border-accent' : 'border-text/10'}`}>
+          <div className={`absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-bg-surface/95 backdrop-blur-sm rounded-full px-3 py-2 shadow-lg border ${isActive ? 'border-accent' : 'border-text/10'}`}>
             {/* Zoom out */}
             <button
               onClick={zoomOut}

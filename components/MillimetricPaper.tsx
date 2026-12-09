@@ -20,7 +20,7 @@ export default function MillimetricPaper({
   opacity = 0.5,
   zIndex = 0,
 }: MillimetricPaperProps) {
-  const lineColor = `rgba(229, 224, 216, ${opacity})`  // border-subtle
+  const lineColor = `rgb(var(--border-subtle-rgb) / ${opacity})`
 
   return (
     <div

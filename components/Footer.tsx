@@ -52,7 +52,7 @@ export default function Footer() {
                 </span>
                 <button
                   onClick={handleCopyEmail}
-                  className="font-mono text-caption uppercase tracking-wide text-white bg-accent hover:bg-accent-hover px-3 py-1.5 rounded transition-colors duration-150"
+                  className="font-mono text-caption uppercase tracking-wide text-on-accent bg-accent hover:bg-accent-hover px-3 py-1.5 rounded transition-colors duration-150"
                   aria-label="Copy email to clipboard"
                   title="Copy real email address"
                 >

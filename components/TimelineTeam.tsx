@@ -19,7 +19,7 @@ interface TimelineTeamProps {
 export default function TimelineTeam({ timeline, team, techStack }: TimelineTeamProps) {
   return (
     <div className="mt-16 pt-12 pb-0 border-t border-text/10">
-      <div className="bg-white border border-text/10 p-6 flex flex-col gap-6">
+      <div className="bg-bg-surface border border-text/10 p-6 flex flex-col gap-6">
       <div className="flex flex-col sm:flex-row gap-6 sm:gap-8">
         {/* Timeline */}
         <div className="flex flex-col gap-2 flex-1">

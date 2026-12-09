@@ -114,7 +114,7 @@ export function useMoire({ sectionRef, copyRef, canvasRef, values, reducedMotion
         uPitch: { value: 4 },
         uCoverage: { value: 0.32 },
         uInkAlpha: { value: 0.22 },
-        uPaper: { value: hexToVec3('#F7F5F0') },
+        uPaper: { value: hexToVec3(colour('@bg-primary')) },
         uInk: { value: hexToVec3('#2A2A2C') },
         uInk2: { value: hexToVec3('#338467') },
         uInk3: { value: hexToVec3('#C8553D') },
@@ -304,7 +304,7 @@ export function useMoire({ sectionRef, copyRef, canvasRef, values, reducedMotion
       u.uInk.value.copy(hexToVec3(colour(i1)))
       u.uInk2.value.copy(hexToVec3(colour(i2)))
       u.uInk3.value.copy(hexToVec3(colour(i3)))
-      u.uPaper.value.copy(hexToVec3(String(vals.paper)))
+      u.uPaper.value.copy(hexToVec3(colour(String(vals.paper))))
       u.uHueByForm.value = Number(vals.hue)
       u.uPitch.value = Number(vals.pitch)
       u.uCoverage.value = Number(vals.coverage)

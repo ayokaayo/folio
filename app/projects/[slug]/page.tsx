@@ -227,7 +227,7 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
 
           {/* Project metadata: white bounding box, labelled rows with accent tag labels */}
           {(project.timeline || project.role || project.techStack) && (
-            <div className="mb-8 bg-white border border-border-subtle p-6 space-y-5">
+            <div className="mb-8 bg-bg-surface border border-border-subtle p-6 space-y-5">
               {(project.timeline || project.role) && (
                 <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 text-sm font-mono">
                   {project.timeline && (

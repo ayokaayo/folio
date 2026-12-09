@@ -134,7 +134,8 @@ export default function HeroSection({ copy = HERO_COPY, values = HERO_SETTINGS, 
   const reduced = reducedMotion ?? osReduced
   // True once the field has drawn the shape in glyphs; the plain type fades out then.
   const [shapeDrawn, setShapeDrawn] = useState(false)
-  const paper = String(values.paper)
+  const paperValue = String(values.paper)
+  const paper = paperValue.startsWith('@') ? `var(--${paperValue.slice(1)})` : paperValue
   const halo = Number(values.halo)
   const hc = sheetColor(values)
   // Cartographic halo: a thin ring of paper around each glyph keeps type legible over line work.

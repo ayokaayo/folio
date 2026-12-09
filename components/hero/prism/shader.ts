@@ -35,7 +35,7 @@ uniform float uClarity;     // portrait facial visibility (mode 0)
 uniform float uEcho;        // eclipse contour echo strength (mode 1)
 uniform float uBeamAngle;   // incident beam angle offset (mode 2)
 uniform float uDispersion;  // spectral fan spread (mode 2)
-uniform float uLensMass;    // singularity horizon & lensing strength (mode 3)
+uniform vec3 uSingularity;  // centre x/y and horizon radius in CSS pixels, fitted above mobile copy
 uniform float uFrontier;    // bio/synthetic phase boundary horizontal position (mode 4)
 uniform float uGrain;       // localized multi-scale film grain strength
 uniform float uGrid;        // faint lattice micro-dot opacity
@@ -309,11 +309,8 @@ struct SingularitySample {
 
 SingularitySample evalSingularity(vec2 px, float t) {
   SingularitySample s;
-  vec2 center = vec2(
-    uRes.x >= 1024.0 ? uRes.x * 0.70 : uRes.x * 0.60,
-    uRes.y * 0.51
-  );
-  float rs = clamp(min(uRes.y * 0.16, uRes.x * 0.095), 68.0, 126.0) * uLensMass;
+  vec2 center = uSingularity.xy;
+  float rs = uSingularity.z;
 
   vec2 d = px - center;
   float r = length(d);

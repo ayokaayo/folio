@@ -115,7 +115,7 @@ export default function AboutPage() {
 
             {/* Where I&apos;m Most Useful */}
             <div className="mb-12" {...REVEAL}>
-              <h2 className="inline-block font-mono text-label uppercase tracking-wide text-white bg-accent px-4 py-2 rounded mb-6">
+              <h2 className="inline-block font-mono text-label uppercase tracking-wide text-on-accent bg-accent px-4 py-2 rounded mb-6">
                 Where I&apos;m Most Useful
               </h2>
 
@@ -141,7 +141,7 @@ export default function AboutPage() {
 
             {/* Recognition */}
             <div className="mb-12" {...REVEAL}>
-              <h2 className="inline-block font-mono text-label uppercase tracking-wide text-white bg-accent px-4 py-2 rounded mb-6">
+              <h2 className="inline-block font-mono text-label uppercase tracking-wide text-on-accent bg-accent px-4 py-2 rounded mb-6">
                 Recognition
               </h2>
 

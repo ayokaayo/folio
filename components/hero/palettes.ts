@@ -7,7 +7,7 @@ import type { HeroValues } from './settings'
 
 export const PALETTES: Record<string, [string, string, string]> = {
   // Key ink, second ink, accent.
-  accent: ['#2A2A2C', '@accent-dark', '@accent'],
+  accent: ['@text-primary', '@accent-dark', '@accent'],
   'accent-purple': ['#2A2A2C', '@accent', '#9333EA'],
   purple: ['#2A2A2C', '#9333EA', '@accent'],
   soft: ['#6B6B6B', '@accent-light', '@accent'],
@@ -67,8 +67,10 @@ export function highlightHex(values: HeroValues) {
 /** The paper colour under the highlight, so a text halo matches the wash instead of ringing. */
 export function sheetColor(values: HeroValues) {
   const paper = String(values.paper)
-  if ((HIGHLIGHT[String(values.highlight)] ?? 0) === 0) return paper
-  const a = hexToRgb(paper)
+  if (Number(values.hiStrength) === 0 || (HIGHLIGHT[String(values.highlight)] ?? 0) === 0) {
+    return paper.startsWith('@') ? `var(--${paper.slice(1)})` : paper
+  }
+  const a = hexToRgb(colour(paper))
   const b = hexToRgb(colour(highlightHex(values)))
   const k = Math.min(1, Number(values.hiStrength))
   const h = (i: number) => Math.round((a[i] + (b[i] - a[i]) * k) * 255).toString(16).padStart(2, '0')

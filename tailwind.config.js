@@ -8,20 +8,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Tactile Minimal × Swiss Brutalism: MONO EDITION
-        // Deep forest green accent, full monospace typography
+        // Shared semantic channels: CSS and utilities always resolve the same palette.
         
         // Backgrounds
-        'bg-primary': '#F7F5F0',
-        'bg-surface': '#FFFCF8',
-        'bg-grid': '#E8DFD0',
+        'bg-primary': 'rgb(var(--bg-primary-rgb) / <alpha-value>)',
+        'bg-surface': 'rgb(var(--bg-surface-rgb) / <alpha-value>)',
+        'bg-grid': 'rgb(var(--bg-grid-rgb) / <alpha-value>)',
         
-        // Text: softened from pure black
-        'text-primary': '#2A2A2C',
-        'text-secondary': '#6B6B6B',
-        'text-tertiary': '#A3A3A3',
+        // Text
+        'text-primary': 'rgb(var(--text-primary-rgb) / <alpha-value>)',
+        'text-secondary': 'rgb(var(--text-secondary-rgb) / <alpha-value>)',
+        'text-tertiary': 'rgb(var(--text-tertiary-rgb) / <alpha-value>)',
         
-        // Accent: System Blue (Figma-style)
+        // Accent
         // Resolved from CSS variables so a palette override on <html> recolours everything.
         'accent': 'rgb(var(--accent-rgb) / <alpha-value>)',
         'accent-muted': 'rgb(var(--accent-rgb) / 0.1)',
@@ -30,29 +29,31 @@ module.exports = {
         'accent-deep': 'rgb(var(--accent-deep-rgb) / <alpha-value>)',
         'accent-hover': 'rgb(var(--accent-hover-rgb) / <alpha-value>)',
         
+        'on-accent': 'rgb(var(--on-accent-rgb) / <alpha-value>)',
+
         // Borders
-        'border-subtle': '#E5E0D8',
+        'border-subtle': 'rgb(var(--border-subtle-rgb) / <alpha-value>)',
         'border-accent': 'rgb(var(--accent-rgb) / <alpha-value>)',
         
         // Legacy compatibility
         background: {
-          DEFAULT: '#F7F5F0',
-          light: '#FFFCF8',
+          DEFAULT: 'rgb(var(--bg-primary-rgb) / <alpha-value>)',
+          light: 'rgb(var(--bg-surface-rgb) / <alpha-value>)',
         },
         text: {
-          DEFAULT: '#2A2A2C',
-          light: '#6B6B6B',
-          muted: '#A3A3A3',
+          DEFAULT: 'rgb(var(--text-primary-rgb) / <alpha-value>)',
+          light: 'rgb(var(--text-secondary-rgb) / <alpha-value>)',
+          muted: 'rgb(var(--text-tertiary-rgb) / <alpha-value>)',
         },
         primary: {
           DEFAULT: 'rgb(var(--accent-rgb) / <alpha-value>)',
           dark: 'rgb(var(--accent-dark-rgb) / <alpha-value>)',
         },
         brand: {
-          beige: '#F7F5F0',
-          card: '#FFFCF8',
-          cardHover: '#F5F0E8',
-          green: '#BCD1CA',
+          beige: 'rgb(var(--bg-primary-rgb) / <alpha-value>)',
+          card: 'rgb(var(--bg-surface-rgb) / <alpha-value>)',
+          cardHover: 'rgb(var(--bg-hover-rgb) / <alpha-value>)',
+          green: 'rgb(var(--accent-rgb) / <alpha-value>)',
         },
       },
       fontFamily: {
