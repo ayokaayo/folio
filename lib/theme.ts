@@ -14,8 +14,8 @@ export function getThemePreference(): ThemePreference {
   return preference(document.documentElement.dataset.themePreference)
 }
 
-export function getServerThemePreference(): ThemePreference {
-  return 'system'
+export function getResolvedTheme(): 'light' | 'dark' {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
 function applyTheme(p: ThemePreference) {

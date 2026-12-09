@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Use the resolved page theme, even over a dark hero and before hydration. */
+.theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-icon-sun { display: none; }
+  :root:not([data-theme]) .theme-icon-moon { display: block; }
+}
+
 :root {
   /* Original warm paper theme; dark teal uses the same semantic channels. */
 

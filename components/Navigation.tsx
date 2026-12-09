@@ -14,7 +14,7 @@ import ImageWithLoader from './ImageWithLoader'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { NAV_ITEMS } from '@/lib/constants'
-import ThemeSelector from './ThemeSelector'
+import ThemeToggle from './ThemeToggle'
 
 const X_CENTER = '12px 12px'
 
@@ -156,7 +156,7 @@ export default function Navigation() {
             </Link>
 
             <div className="flex items-center gap-3 md:gap-6">
-              {/* Desktop links and theme selection share the same surface treatment. */}
+              {/* Theme control sits to the right of both desktop and mobile menus. */}
               <div
                 className={`hidden md:flex items-center gap-8 transition-all duration-300 rounded-full ${
                   showDesktopLinks ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 -translate-y-1'
@@ -191,14 +191,12 @@ export default function Navigation() {
                 })}
               </div>
 
-              <ThemeSelector />
-
               {/* Mobile: hamburger / close button — subtle circular pill on scroll, never a full bar */}
               <button
                 ref={menuButtonRef}
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`md:hidden pointer-events-auto group relative z-[60] flex items-center justify-center w-11 h-11 -mr-1.5 rounded-full cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent touch-manipulation ${
+                className={`md:hidden pointer-events-auto group relative z-[60] flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent touch-manipulation ${
                   scrolled && !isMobileMenuOpen
                     ? 'bg-bg-primary/80 backdrop-blur-md border border-border-subtle shadow-[0_6px_20px_rgba(0,0,0,0.3)]'
                     : 'border border-transparent'
@@ -211,6 +209,7 @@ export default function Navigation() {
                   <HamburgerIcon open={isMobileMenuOpen} />
                 </span>
               </button>
+              <ThemeToggle />
             </div>
           </div>
         </div>
