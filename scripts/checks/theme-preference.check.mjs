@@ -110,6 +110,9 @@ try {
   await page.getByRole('combobox',{name:'Colour theme'}).selectOption('light')
   await appearance(page,light)
   await page.getByRole('combobox',{name:'Colour theme'}).selectOption('system')
+  // Observe the restored dark OS preference before changing it again. Without
+  // this checkpoint the previous light paint can satisfy the next assertion.
+  await appearance(page,dark)
   await page.emulateMedia({colorScheme:'light'})
   await appearance(page,light)
   assert.deepEqual(errors,[])
