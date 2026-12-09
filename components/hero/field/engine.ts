@@ -78,6 +78,8 @@ export function useMoire({ sectionRef, copyRef, canvasRef, values, reducedMotion
     const canvas = canvasRef.current
     const section = sectionRef.current
     if (!canvas || !section) return
+    // The theme may have changed on another route while this field was unmounted.
+    resetTokens()
 
     let renderer: THREE.WebGLRenderer
     try {
@@ -416,12 +418,12 @@ export function useMoire({ sectionRef, copyRef, canvasRef, values, reducedMotion
     }
     canvas.addEventListener('webglcontextlost', onLost)
 
-    // Site palette switch (dev preview): re-resolve tokens and redraw.
+    // Theme and dev palette switches: re-resolve GPU colours and redraw even at rest.
     const mo = new MutationObserver(() => {
       resetTokens()
       kick.current()
     })
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-theme'] })
 
     return () => {
       alive = false

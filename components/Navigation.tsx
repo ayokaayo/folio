@@ -14,6 +14,7 @@ import ImageWithLoader from './ImageWithLoader'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { NAV_ITEMS } from '@/lib/constants'
+import ThemeSelector from './ThemeSelector'
 
 const X_CENTER = '12px 12px'
 
@@ -68,6 +69,7 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [linkFocus, setLinkFocus] = useState(false)
+  const [overDarkHero, setOverDarkHero] = useState(pathname === '/')
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeMobileMenu = useCallback(() => {
     // Move focus out before hiding the drawer from assistive technology.
@@ -76,6 +78,8 @@ export default function Navigation() {
   }, [])
   const syncSurface = useCallback(() => {
     setScrolled(window.scrollY > 12)
+    const hero = document.querySelector<HTMLElement>('[data-dark-hero]')
+    setOverDarkHero(Boolean(hero && hero.getBoundingClientRect().bottom > 44))
   }, [])
 
   useEffect(() => {
@@ -83,9 +87,12 @@ export default function Navigation() {
     syncSurface()
     window.addEventListener('scroll', syncSurface, { passive: true })
     window.addEventListener('resize', syncSurface, { passive: true })
+    const observer = new MutationObserver(syncSurface)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-hero-theme'] })
     return () => {
       window.removeEventListener('scroll', syncSurface)
       window.removeEventListener('resize', syncSurface)
+      observer.disconnect()
     }
   }, [pathname, syncSurface])
 
@@ -119,7 +126,7 @@ export default function Navigation() {
   }, [isMobileMenuOpen])
 
   return (
-    <>
+    <div className="site-navigation" data-dark-surface={overDarkHero || undefined}>
       <nav
         className="fixed top-0 left-0 right-0 z-50 pointer-events-none"
         style={{ height: '80px' }}
@@ -133,7 +140,8 @@ export default function Navigation() {
               aria-label="Miguel Angelo home"
             >
               <div
-                className="w-10 h-10 rounded-full overflow-hidden border-2 border-border-subtle group-hover:border-accent shadow-[0_4px_16px_rgba(0,0,0,0.35)] transition-all duration-300 relative"
+                className="w-10 h-10 rounded-full overflow-hidden border-2 border-border-subtle group-hover:border-accent transition-all duration-300 relative"
+                style={{ boxShadow: overDarkHero ? '0 4px 16px rgba(0,0,0,0.35)' : scrolled ? '0 2px 10px rgba(42,42,44,0.08)' : undefined }}
               >
                 <ImageWithLoader
                   src="/cv/MAF.jpg"
@@ -147,59 +155,63 @@ export default function Navigation() {
               </div>
             </Link>
 
-            {/* Desktop Navigation: discreet floating glass capsule on scroll — zero full-width bar */}
-            <div
-              className={`hidden md:flex items-center gap-8 transition-all duration-300 rounded-full ${
-                showDesktopLinks ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 -translate-y-1'
-              } ${
-                showFloatingPill
-                  ? 'px-6 py-2.5 bg-bg-primary/80 backdrop-blur-md border border-border-subtle shadow-[0_8px_28px_rgba(0,0,0,0.32)]'
-                  : 'px-1 py-2 border border-transparent'
-              }`}
-              onFocus={() => setLinkFocus(true)}
-              onBlur={e => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setLinkFocus(false)
-              }}
-            >
-              {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.href || pathname.startsWith(item.href)
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`group relative font-mono text-label font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
-                      isActive ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
-                    }`}
-                  >
-                    {item.name}
-                    <span
-                      className={`absolute left-0 right-0 h-0.5 transition-transform duration-200 origin-left bg-accent ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
-                      style={{ bottom: '-6px' }}
-                    />
-                  </Link>
-                )
-              })}
-            </div>
+            <div className="flex items-center gap-3 md:gap-6">
+              {/* Desktop links and theme selection share the same surface treatment. */}
+              <div
+                className={`hidden md:flex items-center gap-8 transition-all duration-300 rounded-full ${
+                  showDesktopLinks ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 -translate-y-1'
+                } ${
+                  showFloatingPill
+                    ? 'px-6 py-2.5 bg-bg-primary/80 backdrop-blur-md border border-border-subtle shadow-[0_8px_28px_rgba(0,0,0,0.32)]'
+                    : 'px-1 py-2 border border-transparent'
+                }`}
+                onFocus={() => setLinkFocus(true)}
+                onBlur={e => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setLinkFocus(false)
+                }}
+              >
+                {NAV_ITEMS.map((item) => {
+                  const isActive = pathname === item.href || pathname.startsWith(item.href)
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`group relative font-mono text-label font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
+                        isActive ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
+                      }`}
+                    >
+                      {item.name}
+                      <span
+                        className={`absolute left-0 right-0 h-0.5 transition-transform duration-200 origin-left bg-accent ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
+                        style={{ bottom: '-6px' }}
+                      />
+                    </Link>
+                  )
+                })}
+              </div>
 
-            {/* Mobile: hamburger / close button — subtle circular pill on scroll, never a full bar */}
-            <button
-              ref={menuButtonRef}
-              type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`md:hidden pointer-events-auto group relative z-[60] flex items-center justify-center w-11 h-11 -mr-1.5 rounded-full cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent touch-manipulation ${
-                scrolled && !isMobileMenuOpen
-                  ? 'bg-bg-primary/80 backdrop-blur-md border border-border-subtle shadow-[0_6px_20px_rgba(0,0,0,0.3)]'
-                  : 'border border-transparent'
-              }`}
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={isMobileMenuOpen}
-              aria-controls="mobile-nav-panel"
-            >
-              <span className="pointer-events-none">
-                <HamburgerIcon open={isMobileMenuOpen} />
-              </span>
-            </button>
+              <ThemeSelector />
+
+              {/* Mobile: hamburger / close button — subtle circular pill on scroll, never a full bar */}
+              <button
+                ref={menuButtonRef}
+                type="button"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className={`md:hidden pointer-events-auto group relative z-[60] flex items-center justify-center w-11 h-11 -mr-1.5 rounded-full cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent touch-manipulation ${
+                  scrolled && !isMobileMenuOpen
+                    ? 'bg-bg-primary/80 backdrop-blur-md border border-border-subtle shadow-[0_6px_20px_rgba(0,0,0,0.3)]'
+                    : 'border border-transparent'
+                }`}
+                aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-nav-panel"
+              >
+                <span className="pointer-events-none">
+                  <HamburgerIcon open={isMobileMenuOpen} />
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </nav>
@@ -277,6 +289,6 @@ export default function Navigation() {
           </p>
         </div>
       </div>
-    </>
+    </div>
   )
 }

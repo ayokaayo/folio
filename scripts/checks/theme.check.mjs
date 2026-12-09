@@ -12,6 +12,9 @@ const vars = {}
 css.root.walkRules(':root', rule => {
   if (rule.parent.type === 'root') rule.walkDecls(d => { vars[d.prop] = d.value })
 })
+css.root.walkRules(rule => {
+  if (rule.parent.type === 'root' && rule.selector.split(',').map(s => s.trim()).includes(':root[data-theme="dark"]')) rule.walkDecls(d => { vars[d.prop] = d.value })
+})
 function resolve(value, scope = vars) {
   return value.replace(/var\((--[\w-]+)(?:,\s*([^)]*))?\)/g, (_, key, fallback) => resolve(scope[key] ?? fallback ?? '', scope))
 }

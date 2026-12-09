@@ -10,6 +10,7 @@ import { SITE } from '@/lib/constants'
 import { PALETTE_BOOT } from '@/lib/palette/preview'
 import { REVEAL_BOOT } from '@/lib/reveal'
 import Analytics from '@/components/Analytics'
+import { THEME_BOOT } from '@/lib/theme'
 
 // MONO ONLY: IBM Plex Mono for all typography
 const ibmPlexMono = IBM_Plex_Mono({
@@ -68,9 +69,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    // Boot scripts set attributes on <html> before hydration (reveal state; the dev palette).
+    // Boot scripts set appearance, reveal state and the dev palette before hydration.
     <html lang="en" className={`${ibmPlexMono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         {/* Scroll reveal; see lib/reveal.ts */}
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT }} />
         {/* Dev-only palette preview; see lib/palette/preview.ts */}

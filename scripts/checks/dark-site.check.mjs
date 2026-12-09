@@ -9,7 +9,7 @@ const output = process.env.SITE_SHOTS ?? '/private/tmp/folio-dark-check'
 await mkdir(output, { recursive: true })
 const types = { '.html':'text/html', '.rsc':'text/x-component', '.js':'application/javascript', '.css':'text/css', '.json':'application/json', '.woff2':'font/woff2', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.webp':'image/webp', '.ico':'image/x-icon', '.pdf':'application/pdf' }
 const browser = await chromium.launch({ channel: 'chrome' })
-const context = await browser.newContext({ viewport: { width:390, height:844 }, reducedMotion:'reduce' })
+const context = await browser.newContext({ viewport: { width:390, height:844 }, reducedMotion:'reduce', colorScheme:'dark' })
 if (!process.env.SITE_URL) {
   await context.route('http://folio.test/**', async route => {
     const url = new URL(route.request().url())

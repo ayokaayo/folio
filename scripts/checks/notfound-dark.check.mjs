@@ -5,7 +5,7 @@ const base = process.env.SITE_URL ?? 'http://127.0.0.1:3187'
 const browser = await chromium.launch({channel:'chrome'})
 try {
   for (const width of [390,1440]) {
-    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'})
+    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:'dark'})
     await page.goto(base+'/does-not-exist')
     await page.locator('.moire-hero canvas').waitFor()
     await page.evaluate(() => document.fonts.ready)
