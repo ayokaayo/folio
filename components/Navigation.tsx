@@ -12,7 +12,7 @@
 import Link from 'next/link'
 import ImageWithLoader from './ImageWithLoader'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { NAV_ITEMS } from '@/lib/constants'
 
 const X_CENTER = '12px 12px'
@@ -68,6 +68,12 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [linkFocus, setLinkFocus] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const closeMobileMenu = useCallback(() => {
+    // Move focus out before hiding the drawer from assistive technology.
+    menuButtonRef.current?.focus({ preventScroll: true })
+    setIsMobileMenuOpen(false)
+  }, [])
   const syncSurface = useCallback(() => {
     setScrolled(window.scrollY > 12)
   }, [])
@@ -91,12 +97,12 @@ export default function Navigation() {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isMobileMenuOpen) {
-        setIsMobileMenuOpen(false)
+        closeMobileMenu()
       }
     }
     document.addEventListener('keydown', handleEscape)
     return () => document.removeEventListener('keydown', handleEscape)
-  }, [isMobileMenuOpen])
+  }, [isMobileMenuOpen, closeMobileMenu])
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -178,6 +184,7 @@ export default function Navigation() {
 
             {/* Mobile: hamburger / close button — subtle circular pill on scroll, never a full bar */}
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`md:hidden pointer-events-auto group relative z-[60] flex items-center justify-center w-11 h-11 -mr-1.5 rounded-full cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent touch-manipulation ${
@@ -201,7 +208,7 @@ export default function Navigation() {
       <div
         id="mobile-nav-panel"
         onClick={e => {
-          if (e.target === e.currentTarget) setIsMobileMenuOpen(false)
+          if (e.target === e.currentTarget) closeMobileMenu()
         }}
         className="fixed inset-0 z-40 md:hidden transition-[opacity,transform] duration-300 ease-out flex flex-col justify-between pt-24 pb-10 text-text-primary"
         style={{
@@ -214,6 +221,7 @@ export default function Navigation() {
           transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-8px)',
         }}
         aria-hidden={!isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
       >
         <div className="lattice">
           <div className="border-t border-border-subtle">
@@ -224,7 +232,7 @@ export default function Navigation() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="group flex items-center justify-between py-5 border-b transition-colors duration-200 focus:outline-none border-border-subtle hover:border-text-primary/30"
                 >
                   <div className="flex items-baseline gap-4">

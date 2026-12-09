@@ -393,6 +393,12 @@ void main() {
   // into new arithmetic lets the compiler fuse the ruling's own maths differently, which moved a
   // few pixels by one step even with glyphs off; working on the finished colour keeps that frame exact.
   vec3 outColour = sheet * T;
+  // Absorption only works on light paper: pale ink on a dark sheet must add light.
+  // Keep the same screen-union coverage so registration and the glyph geometry stay intact.
+  bool darkSheet = dot(uPaper, vec3(0.2126, 0.7152, 0.0722)) < 0.5;
+  if (darkSheet) {
+    outColour = sheet + (ink1 - sheet) * a * (cover1 - overlap) + (ink2 - sheet) * a * cover2;
+  }
   if (uGlyphs > 0.5) {
     vec3 g = glyphs(tl, max(pixel.x, pixel.y));
     if (g.x > 0.0) {
@@ -400,7 +406,8 @@ void main() {
       float gA = mix(opacity, uGlyphInkMax, g.z) * bottom * clamp(uEntrance, 0.0, 1.0);
       float gc = clamp(g.x * gA, 0.0, 1.0);
       vec3 kg = clamp(1.0 - gInk / paper, 0.0, 1.0);
-      outColour = outColour * (1.0 - gc) + sheet * (1.0 - kg) * gc;
+      vec3 glyphColour = darkSheet ? gInk : sheet * (1.0 - kg);
+      outColour = outColour * (1.0 - gc) + glyphColour * gc;
     }
   }
   gl_FragColor = vec4(clamp(outColour, 0.0, 1.0), 1.0);

@@ -91,9 +91,11 @@ try {
   await page.screenshot({path:output+'/mobile-menu.png'})
   await page.keyboard.press('Escape')
   assert.equal(await page.locator('#mobile-nav-panel').getAttribute('aria-hidden'),'true')
+  assert.equal(await page.getByRole('button',{name:'Open menu',exact:true}).evaluate(el => el === document.activeElement),true)
   assert.equal(await page.evaluate(() => document.body.style.overflow),'')
   await page.goto(base+'/',{waitUntil:'load'})
   await page.emulateMedia({media:'print'})
+  await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.prism-content')).paddingTop) < 96)
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme),'light')
   const print = await page.evaluate(() => ({
     canvas: getComputedStyle(document.querySelector('.singularity-hero canvas')).display,
@@ -111,6 +113,7 @@ try {
   })
   await fallback.goto(base+'/',{waitUntil:'load'})
   await fallback.waitForSelector('[data-art-unavailable]')
+  await fallback.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.prism-content')).paddingTop) < 160)
   assert.ok(await fallback.locator('.prism-content').evaluate(el => parseFloat(getComputedStyle(el).paddingTop)) < 160)
   await fallback.close()
   console.log('PASS scrolled mobile menu, Escape, print and WebGL fallback')
