@@ -66,7 +66,7 @@ export const SINGULARITY_SETTINGS: PrismValues = {
   lensMass: 1.0,
   speed: 0.8,
   wake: 1.0,
-  grain: 0.115,
+  grain: 0.08625, // 25% less than the original 0.115
   grid: 0.14,
   rightCol: 'off',
   badge: true,

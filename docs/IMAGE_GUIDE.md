@@ -1,5 +1,10 @@
 # Image Guide for Portfolio Cards
 
+For generated DNA, design-native agent and Nexus artwork, use the
+[shared cover recipe](covers/README.md) and its petrol/teal palette. Those covers
+are rendered from HTML at 3200 × 2000 and retain their colour on cards. The general
+photographic image guidance below does not override that recipe.
+
 ## Recommended Image Specifications
 
 ### Standard Size

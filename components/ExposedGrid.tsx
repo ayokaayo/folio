@@ -4,7 +4,7 @@ import { useEffect, useState, useRef, useCallback } from 'react'
 import { REVEAL } from '@/lib/reveal'
 
 /**
- * ExposedGrid: Visual grid overlay with refined golden spotlight effect
+ * ExposedGrid: Visual grid overlay with theme-aware teal spotlight effect
  *
  * Features:
  * - Trailing hover wake with graduated intensity falloff
@@ -17,14 +17,14 @@ import { REVEAL } from '@/lib/reveal'
 // Grid constants - exported for use in other components
 export const GRID_GAP = 16
 
-// Golden palette with refined variations
-const GOLDEN = {
-  primary: '#C9A227',
-  bright: '#D4AF37',
-  warm: '#B8960F',
-  glow: 'rgba(201, 162, 39, 0.6)',
-  glowSoft: 'rgba(201, 162, 39, 0.3)',
-  glowSubtle: 'rgba(201, 162, 39, 0.12)',
+// The same semantic accents as the home page; follows theme changes without remounting.
+const ACCENT = {
+  primary: 'var(--accent)',
+  bright: 'var(--accent-light)',
+  warm: 'var(--accent-dark)',
+  glow: 'rgb(var(--accent-rgb) / 0.6)',
+  glowSoft: 'rgb(var(--accent-rgb) / 0.3)',
+  glowSubtle: 'rgb(var(--accent-rgb) / 0.12)',
 }
 
 // Refined easing curves
@@ -224,6 +224,8 @@ export default function ExposedGrid({
   return (
     <div
       ref={gridRef}
+      data-exposed-grid
+      aria-hidden="true"
       className={`${position === 'fixed' ? 'fixed' : 'absolute'} inset-0 ${interactive ? 'cursor-crosshair' : 'pointer-events-none'} select-none overflow-hidden`}
       style={{
         zIndex,
@@ -260,16 +262,16 @@ export default function ExposedGrid({
                   flex: '1 1 0%',
                 }}
               >
-                {/* Column fill - subtle golden wash */}
+                {/* Column fill - subtle teal wash */}
                 <div
                   className="absolute inset-0"
                   style={{
                     background: intensity > 0
                       ? `linear-gradient(
                           180deg,
-                          rgba(201, 162, 39, ${0.08 * intensity}) 0%,
-                          rgba(201, 162, 39, ${0.04 * intensity}) 30%,
-                          rgba(201, 162, 39, ${0.02 * intensity}) 60%,
+                          rgb(var(--accent-rgb) / ${0.08 * intensity}) 0%,
+                          rgb(var(--accent-rgb) / ${0.04 * intensity}) 30%,
+                          rgb(var(--accent-rgb) / ${0.02 * intensity}) 60%,
                           transparent 100%
                         )`
                       : 'transparent',
@@ -297,7 +299,7 @@ export default function ExposedGrid({
                   }}
                 />
 
-                {/* Left edge - golden glow layer 1 (soft spread) */}
+                {/* Left edge - teal glow layer 1 (soft spread) */}
                 <div
                   className="absolute left-0 top-0 bottom-0"
                   style={{
@@ -305,8 +307,8 @@ export default function ExposedGrid({
                     marginLeft: '-1px',
                     background: `linear-gradient(
                       180deg,
-                      ${GOLDEN.glowSoft} 0%,
-                      ${GOLDEN.glowSubtle} 40%,
+                      ${ACCENT.glowSoft} 0%,
+                      ${ACCENT.glowSubtle} 40%,
                       transparent 80%
                     )`,
                     opacity: intensity,
@@ -315,29 +317,29 @@ export default function ExposedGrid({
                   }}
                 />
 
-                {/* Left edge - golden glow layer 2 (core) */}
+                {/* Left edge - teal glow layer 2 (core) */}
                 <div
                   className="absolute left-0 top-0 bottom-0 w-px"
                   style={{
                     background: `linear-gradient(
                       180deg,
-                      ${GOLDEN.bright} 0%,
-                      ${GOLDEN.primary} 15%,
-                      ${GOLDEN.warm} 35%,
-                      rgba(201, 162, 39, 0.4) 60%,
+                      ${ACCENT.bright} 0%,
+                      ${ACCENT.primary} 15%,
+                      ${ACCENT.warm} 35%,
+                      rgb(var(--accent-rgb) / 0.4) 60%,
                       transparent 90%
                     )`,
                     opacity: intensity,
                     boxShadow: isActive
-                      ? `0 0 8px ${GOLDEN.glow}, 0 0 20px ${GOLDEN.glowSoft}, 0 0 40px ${GOLDEN.glowSubtle}`
+                      ? `0 0 8px ${ACCENT.glow}, 0 0 20px ${ACCENT.glowSoft}, 0 0 40px ${ACCENT.glowSubtle}`
                       : hasGlow
-                        ? `0 0 6px ${GOLDEN.glowSoft}`
+                        ? `0 0 6px ${ACCENT.glowSoft}`
                         : 'none',
                     transition: `opacity ${isTrail ? 500 : 900}ms ${EASING.responsive} ${edgeDelay}ms, box-shadow 1000ms ${EASING.fadeOut} ${edgeDelay}ms`,
                   }}
                 />
 
-                {/* Right edge - golden glow layer 1 (soft spread) */}
+                {/* Right edge - teal glow layer 1 (soft spread) */}
                 <div
                   className="absolute -right-px top-0 bottom-0"
                   style={{
@@ -345,8 +347,8 @@ export default function ExposedGrid({
                     marginRight: '-1px',
                     background: `linear-gradient(
                       180deg,
-                      ${GOLDEN.glowSoft} 0%,
-                      ${GOLDEN.glowSubtle} 40%,
+                      ${ACCENT.glowSoft} 0%,
+                      ${ACCENT.glowSubtle} 40%,
                       transparent 80%
                     )`,
                     opacity: intensity,
@@ -355,23 +357,23 @@ export default function ExposedGrid({
                   }}
                 />
 
-                {/* Right edge - golden glow layer 2 (core) */}
+                {/* Right edge - teal glow layer 2 (core) */}
                 <div
                   className="absolute -right-px top-0 bottom-0 w-px"
                   style={{
                     background: `linear-gradient(
                       180deg,
-                      ${GOLDEN.bright} 0%,
-                      ${GOLDEN.primary} 15%,
-                      ${GOLDEN.warm} 35%,
-                      rgba(201, 162, 39, 0.4) 60%,
+                      ${ACCENT.bright} 0%,
+                      ${ACCENT.primary} 15%,
+                      ${ACCENT.warm} 35%,
+                      rgb(var(--accent-rgb) / 0.4) 60%,
                       transparent 90%
                     )`,
                     opacity: intensity,
                     boxShadow: isActive
-                      ? `0 0 8px ${GOLDEN.glow}, 0 0 20px ${GOLDEN.glowSoft}, 0 0 40px ${GOLDEN.glowSubtle}`
+                      ? `0 0 8px ${ACCENT.glow}, 0 0 20px ${ACCENT.glowSoft}, 0 0 40px ${ACCENT.glowSubtle}`
                       : hasGlow
-                        ? `0 0 6px ${GOLDEN.glowSoft}`
+                        ? `0 0 6px ${ACCENT.glowSoft}`
                         : 'none',
                     transition: `opacity ${isTrail ? 500 : 900}ms ${EASING.responsive} ${edgeDelay}ms, box-shadow 1000ms ${EASING.fadeOut} ${edgeDelay}ms`,
                   }}
@@ -386,10 +388,10 @@ export default function ExposedGrid({
                     marginLeft: '-1.5px',
                     marginTop: '-1.5px',
                     borderRadius: '50%',
-                    background: GOLDEN.bright,
+                    background: ACCENT.bright,
                     opacity: intensity * 0.9,
                     boxShadow: isActive
-                      ? `0 0 6px ${GOLDEN.glow}, 0 0 12px ${GOLDEN.glowSoft}`
+                      ? `0 0 6px ${ACCENT.glow}, 0 0 12px ${ACCENT.glowSoft}`
                       : 'none',
                     transform: `scale(${0.6 + intensity * 0.4})`,
                     transition: `opacity 700ms ${EASING.responsive} ${cornerDelay}ms, transform 800ms ${EASING.spring} ${cornerDelay}ms, box-shadow 900ms ${EASING.fadeOut}`,
@@ -405,10 +407,10 @@ export default function ExposedGrid({
                     marginRight: '-1.5px',
                     marginTop: '-1.5px',
                     borderRadius: '50%',
-                    background: GOLDEN.bright,
+                    background: ACCENT.bright,
                     opacity: intensity * 0.9,
                     boxShadow: isActive
-                      ? `0 0 6px ${GOLDEN.glow}, 0 0 12px ${GOLDEN.glowSoft}`
+                      ? `0 0 6px ${ACCENT.glow}, 0 0 12px ${ACCENT.glowSoft}`
                       : 'none',
                     transform: `scale(${0.6 + intensity * 0.4})`,
                     transition: `opacity 700ms ${EASING.responsive} ${cornerDelay}ms, transform 800ms ${EASING.spring} ${cornerDelay}ms, box-shadow 900ms ${EASING.fadeOut}`,
@@ -421,15 +423,15 @@ export default function ExposedGrid({
                     className="absolute top-4 left-2 font-mono text-caption"
                     style={{
                       color: intensity > 0.5
-                        ? GOLDEN.primary
+                        ? ACCENT.primary
                         : intensity > 0
-                          ? `rgba(201, 162, 39, ${0.4 + intensity * 0.6})`
+                          ? `rgb(var(--accent-rgb) / ${0.4 + intensity * 0.6})`
                           : 'var(--text-tertiary)',
                       opacity: intensity > 0 ? 0.4 + intensity * 0.6 : opacity * 0.5,
                       textShadow: isActive
-                        ? `0 0 10px ${GOLDEN.glow}, 0 0 20px ${GOLDEN.glowSoft}`
+                        ? `0 0 10px ${ACCENT.glow}, 0 0 20px ${ACCENT.glowSoft}`
                         : hasGlow
-                          ? `0 0 6px ${GOLDEN.glowSubtle}`
+                          ? `0 0 6px ${ACCENT.glowSubtle}`
                           : 'none',
                       transform: `translateY(${isActive ? -2 : intensity > 0 ? -1 * intensity : 0}px)`,
                       letterSpacing: isActive ? '0.05em' : '0',

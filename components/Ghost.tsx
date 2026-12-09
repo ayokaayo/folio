@@ -104,7 +104,7 @@ export function GhostProjectCard() {
 function FixedColumns() {
   return (
     <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }}>
-      <ExposedGrid showColumns showGaps opacity={0.3} showLabels={false} position="fixed" interactive={false} />
+      <ExposedGrid showColumns showGaps opacity={0.5} showLabels={false} position="fixed" interactive={false} />
     </div>
   )
 }

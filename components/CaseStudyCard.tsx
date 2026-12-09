@@ -138,7 +138,7 @@ export default function CaseStudyCard({
                   fill
                   sizes="(max-width: 1024px) 100vw, 70vw"
                   objectFit="cover"
-                  className="img-grayscale"
+                  className={caseStudy.imageTreatment === 'original' ? 'img-original' : 'img-grayscale'}
                 />
                 {/* Grain overlay */}
                 <div 

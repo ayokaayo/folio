@@ -18,6 +18,8 @@ export interface CaseStudy {
   cardSummary?: string // Short 1-2 sentence summary for card preview
   imageUrl?: string
   imageAlt?: string
+  /** Keep intentionally graded artwork in colour; photographs default to grayscale-on-idle. */
+  imageTreatment?: 'grayscale' | 'original'
   coverImageUrl?: string
   coverImageAlt?: string
   images?: ImageWithCaption[] // Gallery of images with captions to display in case study

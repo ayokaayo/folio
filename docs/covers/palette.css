@@ -1,0 +1,18 @@
+/* Shared petrol/teal grade for generated covers. See README.md for the recipe.
+   Ground, grid, ink and accents match app/globals.css's dark theme. */
+:root {
+  --ground-rgb: 6 17 20;
+  --ground: rgb(var(--ground-rgb));
+  --grid: #12282B;
+  --ink: #EBF5F1;
+  --accent-rgb: 123 226 184;
+  --accent: rgb(var(--accent-rgb));
+  --accent-bright: #ADF3D7;
+  --accent-dark: #6AD0B0;
+  --muted: #91AEA8;
+  --frame-rgb: 42 68 70;
+  --frame: rgb(var(--frame-rgb));
+  --dim: #294846;
+  --dim2: #193331;
+  --band: #3D655A;
+}

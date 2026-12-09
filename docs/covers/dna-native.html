@@ -2,21 +2,14 @@
 <!--
   Design-native contracts: the exact DNA mark resolved into lit glyphs above
   five increasingly dense bands, with loose guesses drifting in from the left.
-  Renders to public/img/dna-native/cover.jpg
+  Renders to public/img/dna-native/cover-petrol.jpg
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="palette.css">
 <style>
-  :root {
-    --ground: #16171B;
-    --grid: #22242B;
-    --ink: #ECEAE4;
-    --accent: #54AB8B;
-    --accent-bright: #6FC9A5;
-    --accent-dark: #338467;
-  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1600px; height: 1000px; overflow: hidden; }
   body {
@@ -33,9 +26,9 @@
   .g { position: absolute; font-size: 22px; line-height: 1; transform: translate(-50%, -50%); user-select: none; }
   .vignette {
     position: absolute; inset: 0; z-index: 2;
-    background: radial-gradient(130% 115% at 14% 86%, rgba(22,23,27,0.97) 0%, rgba(22,23,27,0.86) 26%, rgba(22,23,27,0) 54%);
+    background: radial-gradient(130% 115% at 14% 86%, rgb(var(--ground-rgb) / 0.97) 0%, rgb(var(--ground-rgb) / 0.86) 26%, rgb(var(--ground-rgb) / 0) 54%);
   }
-  .corner { position: absolute; z-index: 4; width: 26px; height: 26px; border: 0 solid #4A4D56; opacity: .8; }
+  .corner { position: absolute; z-index: 4; width: 26px; height: 26px; border: 0 solid var(--frame); opacity: .8; }
   .tl { top: 44px; left: 44px; border-top-width: 2px; border-left-width: 2px; }
   .tr { top: 44px; right: 44px; border-top-width: 2px; border-right-width: 2px; }
   .bl { bottom: 44px; left: 44px; border-bottom-width: 2px; border-left-width: 2px; }
@@ -43,14 +36,14 @@
   .axis {
     position: absolute; z-index: 3; top: 56px; left: 96px; right: 96px;
     display: flex; justify-content: space-between;
-    font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: #8A8C94;
+    font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
   }
   .axis span {
-    background: rgba(16,17,21,0.82);
+    background: rgb(var(--ground-rgb) / 0.82);
     padding: 7px 12px;
-    border: 1px solid rgba(74,77,86,0.4);
+    border: 1px solid rgb(var(--frame-rgb) / 0.4);
   }
-  .axis .on { color: var(--accent-bright); border-color: rgba(84,171,139,0.45); }
+  .axis .on { color: var(--accent-bright); border-color: rgb(var(--accent-rgb) / 0.45); }
   .copy { position: absolute; z-index: 3; left: 96px; bottom: 150px; max-width: 1050px; }
   .kicker {
     font-size: 20px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
@@ -59,7 +52,7 @@
   .kicker .dot { color: var(--accent-bright); }
   h1 { font-weight: 500; font-size: 60px; white-space: nowrap; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); }
   h1 .hl { color: var(--accent-bright); font-weight: 600; }
-  .meta { position: absolute; z-index: 3; left: 96px; bottom: 96px; font-size: 17px; letter-spacing: 0.04em; color: #7D7F88; }
+  .meta { position: absolute; z-index: 3; left: 96px; bottom: 96px; font-size: 17px; letter-spacing: 0.04em; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -127,7 +120,7 @@
     el.style.opacity = opacity.toFixed(3);
     if (lit) {
       el.style.fontWeight = '600';
-      el.style.textShadow = '0 0 10px rgba(84,171,139,0.55), 0 0 22px rgba(84,171,139,0.28)';
+      el.style.textShadow = '0 0 10px rgb(var(--accent-rgb) / 0.55), 0 0 22px rgb(var(--accent-rgb) / 0.28)';
     }
     frag.appendChild(el);
   }
@@ -139,7 +132,7 @@
       if (rnd()>0.62*(1-smooth(650,1510,px)) || inside(px,py) || halo(px,py)>0) continue;
       if (py>550 && px>650) continue;
       glyph(px,py,ramp[Math.floor(rnd()*4)],14+rnd()*7,
-        rnd()>.5?'#3D4048':'#2C2E35',0.45+rnd()*0.45);
+        rnd()>.5?'var(--dim)':'var(--dim2)',0.45+rnd()*0.45);
     }
   }
 
@@ -159,7 +152,7 @@
         const px=x+(rnd()-.5)*36*(1-order);
         const py=band.y+(row-(band.rows-1)/2)*22+(rnd()-.5)*42*(1-order);
         if (rnd()>0.3+order*0.7 || inside(px,py) || halo(px,py)>0) continue;
-        glyph(px,py,band.char,18,'#455B52',0.48+i*0.055);
+        glyph(px,py,band.char,18,'var(--band)',0.48+i*0.055);
       }
     }
   });
@@ -171,10 +164,10 @@
       if (inside(x,y)) {
         const bright=rnd();
         glyph(x,y,ramp[4+Math.floor(rnd()*3)],19+rnd()*3,
-          bright>0.32?'#6FC9A5':'#54AB8B',0.88+rnd()*0.12,true);
+          bright>0.32?'var(--accent-bright)':'var(--accent)',0.88+rnd()*0.12,true);
       } else {
         const edge=halo(x,y);
-        if (edge>0) glyph(x,y,edge>0.6?'◇':'·',16,'#338467',edge*0.6,true);
+        if (edge>0) glyph(x,y,edge>0.6?'◇':'·',16,'var(--accent-dark)',edge*0.6,true);
       }
     }
   }

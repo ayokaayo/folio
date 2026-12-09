@@ -10,8 +10,9 @@ export const nexus: CaseStudy = {
   year: '2026',
   linkText: 'Read case study',
   cardSummary: 'A design system management tool made to measure drift and safely erase debt.',
-  imageUrl: '/img/nexus/cover-reclaim.jpg',
-  imageAlt: 'Nexus cover: on a dark field, mono glyphs sweep from faint grey drift on the left to dense glowing pine green on the right, labelled drift and on the system, over the kicker Nexus, design debt remediation, and the title The design system won its product back',
+  imageUrl: '/img/nexus/cover-reclaim-petrol.jpg',
+  imageTreatment: 'original',
+  imageAlt: 'Nexus cover: on a petrol field, mono glyphs sweep from faint grey drift on the left to dense glowing teal on the right, labelled drift and on the system, over the kicker Nexus, design debt remediation, and the title The design system won its product back',
   timeline: 'September 2026',
   team: 'Built solo; shipped to the product through an ordinary pull request',
 

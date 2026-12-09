@@ -62,7 +62,7 @@ export default function ImageWithLoader({
     : 'relative overflow-hidden bg-bg-primary max-w-full h-auto'
   
   // Check if className includes img-grayscale (which has its own transitions)
-  const hasCustomTransition = className.includes('img-grayscale')
+  const hasCustomTransition = className.includes('img-grayscale') || className.includes('img-original')
 
   const imageClasses = `
     ${objectFitClass}

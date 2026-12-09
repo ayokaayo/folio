@@ -4,24 +4,15 @@
   Concept: a dark field of faint mono glyphs, with ~3% lit in accent green —
   the headline stat "Only 3% of styles followed the system" as the image.
   On-theme with the home hero (components/hero): IBM Plex Mono, the dot-to-diamond
-  glyph ramp, pine-green accent. Dark treatment (the paired dark cover to DNA's light).
+  glyph ramp, teal accent. Dark treatment (the paired dark cover to DNA's light).
   Regenerate: node docs/covers/render.mjs
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="palette.css">
 <style>
-  :root {
-    --ground: #16171B;
-    --grid: #22242B;
-    --dim: #3A3C44;
-    --dim2: #2C2E35;
-    --ink: #ECEAE4;
-    --accent: #54AB8B;
-    --accent-bright: #6FC9A5;
-    --accent-dark: #338467;
-  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1600px; height: 1000px; overflow: hidden; }
   body {
@@ -36,24 +27,24 @@
   .gridwash { position: absolute; inset: 0; background: var(--ground); opacity: 0.5; }
   #field { position: absolute; inset: 0; z-index: 1; }
   .g { position: absolute; line-height: 1; transform: translate(-50%, -50%); user-select: none; }
-  .g.lit { color: var(--accent); text-shadow: 0 0 10px rgba(84,171,139,0.55), 0 0 22px rgba(84,171,139,0.28); font-weight: 600; }
+  .g.lit { color: var(--accent); text-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.55), 0 0 22px rgb(var(--accent-rgb) / 0.28); font-weight: 600; }
   .vignette {
     position: absolute; inset: 0; z-index: 2;
     background:
-      radial-gradient(135% 120% at 12% 88%, rgba(22,23,27,0.96) 0%, rgba(22,23,27,0.82) 28%, rgba(22,23,27,0) 55%),
-      radial-gradient(100% 100% at 50% 50%, rgba(22,23,27,0) 60%, rgba(22,23,27,0.55) 100%);
+      radial-gradient(135% 120% at 12% 88%, rgb(var(--ground-rgb) / 0.96) 0%, rgb(var(--ground-rgb) / 0.82) 28%, rgb(var(--ground-rgb) / 0) 55%),
+      radial-gradient(100% 100% at 50% 50%, rgb(var(--ground-rgb) / 0) 60%, rgb(var(--ground-rgb) / 0.55) 100%);
   }
-  .corner { position: absolute; z-index: 4; width: 26px; height: 26px; border: 0 solid #4A4D56; opacity: .8; }
+  .corner { position: absolute; z-index: 4; width: 26px; height: 26px; border: 0 solid var(--frame); opacity: .8; }
   .tl { top: 44px; left: 44px; border-top-width: 2px; border-left-width: 2px; }
   .tr { top: 44px; right: 44px; border-top-width: 2px; border-right-width: 2px; }
   .bl { bottom: 44px; left: 44px; border-bottom-width: 2px; border-left-width: 2px; }
   .br { bottom: 44px; right: 44px; border-bottom-width: 2px; border-right-width: 2px; }
   .legend {
     position: absolute; z-index: 3; top: 60px; right: 72px; text-align: right;
-    font-size: 16px; letter-spacing: 0.04em; color: #8A8C94; line-height: 1.9;
+    font-size: 16px; letter-spacing: 0.04em; color: var(--muted); line-height: 1.9;
   }
   .legend .sw { display: inline-block; width: 9px; height: 9px; margin-left: 10px; transform: translateY(0); }
-  .legend .on { background: var(--accent); box-shadow: 0 0 8px rgba(84,171,139,0.7); }
+  .legend .on { background: var(--accent); box-shadow: 0 0 8px rgb(var(--accent-rgb) / 0.7); }
   .legend .off { background: var(--dim); }
   .legend b { color: var(--accent-bright); font-weight: 600; }
   .copy { position: absolute; z-index: 3; left: 96px; bottom: 150px; max-width: 1080px; }
@@ -66,7 +57,7 @@
   h1 .hl { color: var(--accent-bright); font-weight: 600; }
   .meta {
     position: absolute; z-index: 3; left: 96px; bottom: 96px;
-    font-size: 17px; letter-spacing: 0.04em; color: #7D7F88;
+    font-size: 17px; letter-spacing: 0.04em; color: var(--muted);
   }
 </style>
 </head>
@@ -110,7 +101,7 @@
       } else {
         el.textContent = dimRamp[(Math.floor(rnd()*dimRamp.length))];
         el.style.fontSize = (15 + rnd()*5) + 'px';
-        el.style.color = rnd() < 0.5 ? '#3A3C44' : '#2C2E35';
+        el.style.color = rnd() < 0.5 ? 'var(--dim)' : 'var(--dim2)';
       }
       el.style.left = x + 'px';
       el.style.top = y + 'px';

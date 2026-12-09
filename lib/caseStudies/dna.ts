@@ -10,8 +10,9 @@ export const dna: CaseStudy = {
   year: '2026',
   linkText: 'Read case study',
   cardSummary: 'A product design harness enabling anyone with an idea to build and prototype from the product\'s own code. Safe, compliant, on brand.',
-  imageUrl: '/img/dna/cover-field-dark.jpg',
-  imageAlt: 'DNA cover: on a dark field, mono glyphs from dots to diamonds converge into a glowing column of pine green marks at the centre, over the kicker DNA, design system workstation, and the title Designers ship code, engineers ship design',
+  imageUrl: '/img/dna/cover-field-petrol.jpg',
+  imageTreatment: 'original',
+  imageAlt: 'DNA cover: on a petrol field, mono glyphs from dots to diamonds converge into a glowing column of teal marks at the centre, over the kicker DNA, design system workstation, and the title Designers ship code, engineers ship design',
   timeline: 'February 2026 to present (ongoing)',
   team: 'Built solo; used across the organisation by designers, non-technical teammates and engineers',
 
