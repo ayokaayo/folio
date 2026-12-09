@@ -41,7 +41,7 @@ export default function DensityToggle({
           className={`px-4 py-2 text-sm font-medium transition-all duration-200 border-2 ${
             mode === 'quick'
               ? 'bg-accent text-on-accent border-accent'
-              : 'bg-transparent text-text/60 border-transparent hover:border-accent'
+              : 'bg-transparent text-text-secondary border-transparent hover:border-accent'
           }`}
           aria-pressed={mode === 'quick'}
           aria-label="Quick Read mode"
@@ -65,7 +65,7 @@ export default function DensityToggle({
               <span className="hidden sm:inline">Quick Read</span>
             </span>
             {quickTime && (
-              <span className={`text-xs ${mode === 'quick' ? 'opacity-90' : 'opacity-60'}`}>
+              <span className="text-xs">
                 <span className="sm:hidden">{quickTime.replace('min', 'm')}</span>
                 <span className="hidden sm:inline">{quickTime}</span>
               </span>
@@ -77,7 +77,7 @@ export default function DensityToggle({
           className={`px-4 py-2 text-sm font-medium transition-all duration-200 border-2 ${
             mode === 'deep'
               ? 'bg-accent text-on-accent border-accent'
-              : 'bg-transparent text-text/60 border-transparent hover:border-accent'
+              : 'bg-transparent text-text-secondary border-transparent hover:border-accent'
           }`}
           aria-pressed={mode === 'deep'}
           aria-label="Deep Dive mode"
@@ -101,7 +101,7 @@ export default function DensityToggle({
               <span className="hidden sm:inline">Deep Dive</span>
             </span>
             {deepTime && (
-              <span className={`text-xs ${mode === 'deep' ? 'opacity-90' : 'opacity-60'}`}>
+              <span className="text-xs">
                 <span className="sm:hidden">{deepTime.replace('min', 'm')}</span>
                 <span className="hidden sm:inline">{deepTime}</span>
               </span>
@@ -130,7 +130,7 @@ export default function DensityToggle({
           <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 p-3 bg-bg-surface text-text-primary border border-border-subtle text-xs rounded-lg shadow-lg z-50">
             <p className="mb-1"><strong>Quick Read:</strong> Key points and highlights only.</p>
             <p><strong>Deep Dive:</strong> Full context, process details, and rationale.</p>
-            <div className="absolute left-1/2 -translate-x-1/2 -top-1 w-2 h-2 bg-text rotate-45" />
+            <div className="absolute left-1/2 -translate-x-1/2 -top-1 w-2 h-2 bg-bg-surface rotate-45" />
           </div>
         )}
       </div>

@@ -29,3 +29,9 @@ test('a change in copy position moves the mobile lens with the available space',
   assert.ok(after.y < before.y)
   assert.ok(after.y + after.radius * 2 <= 296)
 })
+
+test('a reserved scrollbar does not switch a desktop CSS layout to mobile lens placement', () => {
+  const hole = placeSingularity(1009, 800, 200, 1, true)
+  assert.ok(Math.abs(hole.x - 706.3) < .001)
+  assert.equal(hole.y, 408)
+})

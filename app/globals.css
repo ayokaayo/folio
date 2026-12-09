@@ -102,6 +102,9 @@
   .singularity-hero .prism-copy-layout {
     margin-block: 0;
   }
+  .singularity-hero[data-art-unavailable] .prism-content {
+    padding-top: 128px;
+  }
 }
 
 @media (max-width: 639.98px) {
@@ -1187,6 +1190,34 @@ a {
   body {
     background: white;
     color: black;
+  }
+
+  nav, #mobile-nav-panel,
+  .singularity-hero canvas,
+  .singularity-hero > [aria-hidden],
+  .singularity-hero button,
+  .moire-hero canvas {
+    display: none !important;
+  }
+  .singularity-hero {
+    background: var(--bg-primary) !important;
+    min-height: 0 !important;
+  }
+  .singularity-hero .prism-content {
+    min-height: 0 !important;
+    padding-block: 32px !important;
+  }
+  .singularity-hero .prism-copy-layout {
+    margin-block: 0;
+  }
+  .singularity-hero [class*="text-"],
+  .singularity-hero h1 span {
+    color: var(--text-primary) !important;
+    text-shadow: none !important;
+  }
+  .singularity-hero a {
+    background: var(--bg-surface) !important;
+    border-color: var(--border-subtle) !important;
   }
   
   .no-print {

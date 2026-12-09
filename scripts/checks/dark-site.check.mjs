@@ -63,7 +63,7 @@ try {
       console.log(`PASS ${width} ${route}`)
     }
   }
-  for (const [width,height] of [[320,740],[390,844],[768,1024],[844,390],[1023,900],[1440,900]]) {
+  for (const [width,height] of [[320,740],[390,844],[768,1024],[844,390],[1023,900],[1024,900],[1440,900]]) {
     await page.setViewportSize({width,height})
     await page.goto(base+'/',{waitUntil:'load'})
     await page.waitForFunction(() => window.__hole)
@@ -92,7 +92,26 @@ try {
   await page.keyboard.press('Escape')
   assert.equal(await page.locator('#mobile-nav-panel').getAttribute('aria-hidden'),'true')
   assert.equal(await page.evaluate(() => document.body.style.overflow),'')
+  await page.goto(base+'/',{waitUntil:'load'})
   await page.emulateMedia({media:'print'})
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme),'light')
-  console.log('PASS scrolled mobile menu, Escape and print')
+  const print = await page.evaluate(() => ({
+    canvas: getComputedStyle(document.querySelector('.singularity-hero canvas')).display,
+    padding: parseFloat(getComputedStyle(document.querySelector('.prism-content')).paddingTop),
+    ink: getComputedStyle(document.querySelector('.singularity-hero h1')).color,
+  }))
+  assert.equal(print.canvas,'none')
+  assert.ok(print.padding < 96)
+  assert.ok(print.ink.match(/\d+/g).every(n => Number(n)<100))
+  await page.emulateMedia({media:'screen'})
+  const fallback = await context.newPage()
+  await fallback.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function(type,...args) { return type === 'webgl2' ? null : get.call(this,type,...args) }
+  })
+  await fallback.goto(base+'/',{waitUntil:'load'})
+  await fallback.waitForSelector('[data-art-unavailable]')
+  assert.ok(await fallback.locator('.prism-content').evaluate(el => parseFloat(getComputedStyle(el).paddingTop)) < 160)
+  await fallback.close()
+  console.log('PASS scrolled mobile menu, Escape, print and WebGL fallback')
 } finally { await browser.close() }

@@ -1,6 +1,6 @@
 /** CSS-pixel geometry, shared by every Singularity shader sample. */
-export function placeSingularity(width: number, height: number, copyTop: number, mass: number) {
-  if (width < 1024) {
+export function placeSingularity(width: number, height: number, copyTop: number, mass: number, desktop = width >= 1024) {
+  if (!desktop) {
     const top = 96 // 80px navigation plus breathing room
     const bottom = Math.max(top, copyTop - 24)
     // The bright Einstein arcs extend to roughly twice the event-horizon radius.

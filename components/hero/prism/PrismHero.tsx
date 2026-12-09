@@ -258,6 +258,8 @@ export default function PrismHero({
     let dpr = 1
     let originX = 16
     let copyTop = 320
+    // Match Tailwind's viewport breakpoint, even when scrollbar-gutter narrows the canvas.
+    const desktopLayout = window.matchMedia('(min-width: 1024px)')
 
     const measure = () => {
       const rect = section.getBoundingClientRect()
@@ -404,7 +406,7 @@ export default function PrismHero({
       gl.uniform1f(loc.echo, Number(v.echoStrength ?? 0.85))
       gl.uniform1f(loc.beamAngle, Number(v.beamAngle ?? 0.14))
       gl.uniform1f(loc.dispersion, Number(v.dispersion ?? 1.0))
-      const hole = placeSingularity(width, height, copyTop, Number(v.lensMass ?? 1.0))
+      const hole = placeSingularity(width, height, copyTop, Number(v.lensMass ?? 1.0), desktopLayout.matches)
       gl.uniform3f(loc.singularity, hole.x, hole.y, hole.radius)
       gl.uniform1f(loc.frontier, Number(v.frontier ?? 0.62))
       gl.uniform1f(loc.grain, Number(v.grain ?? 0.115))
@@ -448,6 +450,7 @@ export default function PrismHero({
     <section
       ref={sectionRef}
       data-dark-hero="true"
+      data-art-unavailable={glFailed || suppressCanvas || undefined}
       className={`relative ${lab ? '-mt-20' : ''} ${mode === 'singularity' ? 'singularity-hero' : ''} overflow-hidden text-[#F4F6FA]`}
       style={{
         background:

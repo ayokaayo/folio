@@ -148,7 +148,7 @@ export default function HeroSection({ copy = HERO_COPY, values = HERO_SETTINGS, 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden"
+      className="moire-hero relative overflow-hidden"
       style={{ background: paper, touchAction: 'pan-y pinch-zoom', minHeight: 'calc(clamp(560px, 74vh, 780px) + 80px)' }}
     >
       <HeroField
