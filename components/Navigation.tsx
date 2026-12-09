@@ -162,7 +162,7 @@ export default function Navigation() {
                 : 'border-transparent'
             }`}>
               <div
-                className={`hidden md:flex items-center gap-8 pl-6 py-2.5 transition-all duration-300 ${
+                className={`hidden md:flex items-center gap-8 pl-6 transition-all duration-300 ${
                   showDesktopLinks ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 -translate-y-1'
                 }`}
                 onFocus={() => setLinkFocus(true)}
@@ -177,14 +177,14 @@ export default function Navigation() {
                       key={item.href}
                       href={item.href}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`group relative font-mono text-label font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
+                      className={`group relative inline-flex h-9 items-center font-mono text-label leading-none font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
                         isActive ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
                       }`}
                     >
-                      {item.name}
+                      <span>{item.name}</span>
                       <span
-                        className={`absolute left-0 right-0 h-0.5 transition-transform duration-200 origin-left bg-accent ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
-                        style={{ bottom: '-6px' }}
+                        aria-hidden
+                        className={`absolute left-0 right-[0.08em] bottom-[9px] h-px transition-transform duration-200 origin-left bg-accent ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
                       />
                     </Link>
                   )
