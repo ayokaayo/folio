@@ -822,15 +822,16 @@ a {
     }
   }
 
-  /* Case study card tablet: 20 cells = 320px */
+  /* Stacked tablet cards need a full image area, not the thin strip left over
+     after their text inside a fixed-height card. */
   @media (min-width: 640px) and (max-width: 1023.98px) {
     .case-study-card-article {
-      height: calc(16px * 20 + 1px);
+      height: auto;
       box-sizing: border-box;
     }
     
     .case-study-visual-col {
-      height: 100%;
+      aspect-ratio: 16/9;
       position: relative;
       overflow: hidden;
     }

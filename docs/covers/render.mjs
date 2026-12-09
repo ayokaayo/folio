@@ -8,9 +8,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '../..')
 
 const jobs = [
-  { html: 'docs/covers/dna-dark.html', out: 'public/img/dna/cover-field-petrol.jpg' },
-  { html: 'docs/covers/dna-native.html', out: 'public/img/dna-native/cover-petrol.jpg' },
-  { html: 'docs/covers/nexus-reclaim.html', out: 'public/img/nexus/cover-reclaim-petrol.jpg' },
+  { html: 'docs/covers/dna-dark.html', out: 'public/img/dna/cover-working-code-petrol.jpg' },
+  { html: 'docs/covers/dna-native.html', out: 'public/img/dna-native/cover-petrol-safe.jpg' },
+  { html: 'docs/covers/nexus-reclaim.html', out: 'public/img/nexus/cover-design-debt-petrol.jpg' },
 ]
 
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -25,6 +25,14 @@ for (const j of jobs) {
         face.family.includes('IBM Plex Mono') && face.weight === String(weight) && face.status === 'loaded')
       if (!loaded || !document.fonts.check(`${weight} 20px "IBM Plex Mono"`)) {
         throw new Error(`IBM Plex Mono ${weight} did not load; do not export fallback typography`)
+      }
+    }
+    // The full export is taller than its card crop. Fail before exporting text
+    // that would disappear in the desktop card or its 5% hover zoom.
+    for (const element of document.querySelectorAll('h1, .kicker, .meta, .axis')) {
+      const { left, right, top, bottom } = element.getBoundingClientRect()
+      if (left < 96 || right > 1504 || top < 200 || bottom > 800) {
+        throw new Error(`Cover text outside the crop-safe area: ${element.textContent.trim()}`)
       }
     }
   })

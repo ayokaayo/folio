@@ -1,0 +1,14 @@
+/* Shared safe area for 1600 × 1000 covers shown inside responsive cards.
+   Desktop cards crop to ~2.30:1, then zoom by 1.05 on hover. Keep all essential
+   text inside x=96..1504 and y=200..800; the renderer checks those bounds. */
+.copy {
+  top: 500px;
+  bottom: auto;
+}
+.meta {
+  top: 760px;
+  bottom: auto;
+}
+.axis {
+  top: 210px;
+}

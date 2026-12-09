@@ -2,7 +2,7 @@ import type { CaseStudy } from './types'
 
 export const dna: CaseStudy = {
   id: 'dna',
-  title: 'Designers ship code, engineers ship design',
+  title: 'From product idea to working code',
   kicker: 'DNA · Design system workstation',
   subtitle: 'An AI harness where anyone with an idea builds working, on brand prototypes from the product\'s real production code, shipped through the same review as engineers. Building stopped belonging to one discipline.',
   hashtag: '#AI Experience',
@@ -10,9 +10,9 @@ export const dna: CaseStudy = {
   year: '2026',
   linkText: 'Read case study',
   cardSummary: 'A product design harness enabling anyone with an idea to build and prototype from the product\'s own code. Safe, compliant, on brand.',
-  imageUrl: '/img/dna/cover-field-petrol.jpg',
+  imageUrl: '/img/dna/cover-working-code-petrol.jpg',
   imageTreatment: 'original',
-  imageAlt: 'DNA cover: on a petrol field, mono glyphs from dots to diamonds converge into a glowing column of teal marks at the centre, over the kicker DNA, design system workstation, and the title Designers ship code, engineers ship design',
+  imageAlt: 'DNA cover: on a petrol field, mono glyphs from dots to diamonds converge into a glowing column of teal marks at the centre, over the kicker DNA, design system workstation, and the title From product idea to working code',
   timeline: 'February 2026 to present (ongoing)',
   team: 'Built solo; used across the organisation by designers, non-technical teammates and engineers',
 

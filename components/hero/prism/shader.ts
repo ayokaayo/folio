@@ -783,6 +783,12 @@ void main() {
     zoneBoost *= mix(1.28, 0.85, smoothstep(0.35, 0.65, uv.x));
   }
   float combinedGrain = fineGrain * 0.68 + coarseGrain * 0.52 * (0.4 + 0.6 * texturePatch);
+  if (uMode == 3) {
+    // Singularity's lower-left mist used to amplify coarse speckles. Keep its
+    // lighting intact, but make the surface texture fine and evenly restrained.
+    zoneBoost = min(zoneBoost, 0.65);
+    combinedGrain = fineGrain * 0.55 + coarseGrain * 0.12;
+  }
   col += vec3(combinedGrain) * uGrain * zoneBoost * midWeight;
 
   // --- 6. Bottom Transition into Warm Paper (#F7F5F0) ---

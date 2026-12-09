@@ -10,7 +10,7 @@ export const designNativeAgent: CaseStudy = {
   year: '2026',
   linkText: 'Read case study',
   cardSummary: 'An agent-first design system: components as checkable contracts, so the screens agents build stay on the system.',
-  imageUrl: '/img/dna-native/cover-petrol.jpg',
+  imageUrl: '/img/dna-native/cover-petrol-safe.jpg',
   imageTreatment: 'original',
   imageAlt: 'DNA cover: on a petrol grid, the three-lobe DNA logo, one cell dividing in two with a third lobe floating above, drawn in glowing teal glyphs, while faint scattered marks labelled guidelines settle into ordered bands labelled contracts, over the kicker DNA, design-native agent, and the title DNA, the intelligence-first Design System',
   timeline: '2026',
