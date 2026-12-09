@@ -6,8 +6,8 @@ import type { VariantProps } from '../../types'
 
 export default function Current({ copy, values }: VariantProps) {
   return (
-    <section className="relative cursor-crosshair">
-      <ExposedGrid showColumns showLabels showGaps opacity={Number(values.opacity)} interactive zIndex={5} />
+    <section className="relative">
+      <ExposedGrid showColumns showLabels opacity={Number(values.opacity)} zIndex={5} />
       <div className="relative z-10 pt-12 pb-12 md:pt-16 md:pb-16 pointer-events-none">
         <div className="lattice">
           <div className="w-full lg:w-[calc((100%-11*16px)/12*8+7*16px)]">

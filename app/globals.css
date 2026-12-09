@@ -1302,21 +1302,6 @@ a {
   }
 }
 
-/* Grid spotlight animation */
-@keyframes propagateGlow {
-  0% {
-    opacity: 0;
-    transform: translateY(-20px) scaleY(0.8);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scaleY(1);
-  }
-}
-
 /* Ghost loading (components/Ghost.tsx, ImageWithLoader): surface-toned blocks with a soft sweep. */
 .ghost {
   background: linear-gradient(100deg, var(--ghost-fill) 40%, var(--ghost-glint) 50%, var(--ghost-fill) 60%);

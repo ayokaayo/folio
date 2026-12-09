@@ -27,7 +27,7 @@ export default function WorkPage() {
     <main id="main-content" className="pt-20 relative min-h-screen">
       {/* Grid visible from bottom - full height, behind content */}
       <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }}>
-        <ExposedGrid showColumns showGaps opacity={0.5} showLabels={false} position="fixed" />
+        <ExposedGrid showColumns opacity={0.5} showLabels={false} position="fixed" />
       </div>
 
       {/* Header */}
