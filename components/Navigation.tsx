@@ -155,15 +155,15 @@ export default function Navigation() {
               </div>
             </Link>
 
-            <div className="flex items-center gap-3 md:gap-6">
-              {/* Theme control sits to the right of both desktop and mobile menus. */}
+            {/* Links and theme control share one floating pill. */}
+            <div className={`flex items-center gap-2 md:gap-3 pr-1 rounded-full border transition-all duration-300 ${
+              showFloatingPill
+                ? 'bg-bg-primary/80 backdrop-blur-md border-border-subtle shadow-[0_8px_28px_rgba(0,0,0,0.32)]'
+                : 'border-transparent'
+            }`}>
               <div
-                className={`hidden md:flex items-center gap-8 transition-all duration-300 rounded-full ${
+                className={`hidden md:flex items-center gap-8 pl-6 py-2.5 transition-all duration-300 ${
                   showDesktopLinks ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 -translate-y-1'
-                } ${
-                  showFloatingPill
-                    ? 'px-6 py-2.5 bg-bg-primary/80 backdrop-blur-md border border-border-subtle shadow-[0_8px_28px_rgba(0,0,0,0.32)]'
-                    : 'px-1 py-2 border border-transparent'
                 }`}
                 onFocus={() => setLinkFocus(true)}
                 onBlur={e => {
@@ -191,16 +191,12 @@ export default function Navigation() {
                 })}
               </div>
 
-              {/* Mobile: hamburger / close button — subtle circular pill on scroll, never a full bar */}
+              {/* Mobile: hamburger and theme icon share the same frame. */}
               <button
                 ref={menuButtonRef}
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`md:hidden pointer-events-auto group relative z-[60] flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent touch-manipulation ${
-                  scrolled && !isMobileMenuOpen
-                    ? 'bg-bg-primary/80 backdrop-blur-md border border-border-subtle shadow-[0_6px_20px_rgba(0,0,0,0.3)]'
-                    : 'border border-transparent'
-                }`}
+                className="md:hidden pointer-events-auto group relative z-[60] flex items-center justify-center w-11 h-11 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent touch-manipulation"
                 aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-nav-panel"

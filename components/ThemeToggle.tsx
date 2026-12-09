@@ -13,7 +13,7 @@ export default function ThemeToggle() {
       aria-label={label}
       title={label}
       onClick={() => setThemePreference(getResolvedTheme() === 'dark' ? 'light' : 'dark')}
-      className="theme-toggle pointer-events-auto shrink-0 flex items-center justify-center w-11 h-11 rounded-full text-text-secondary hover:text-text-primary cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="theme-toggle pointer-events-auto shrink-0 flex items-center justify-center w-11 h-11 md:w-9 md:h-9 rounded-full text-text-secondary hover:text-text-primary cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <svg className="theme-icon-sun w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
         <circle cx="12" cy="12" r="4" />
