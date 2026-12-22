@@ -443,7 +443,7 @@ export default function SingularityHero({ values, reducedMotion: forcedReduced, 
                 style={{ backgroundColor: accentText, boxShadow: `0 0 8px ${accentText}` }}
                 aria-hidden
               />
-              <span>Design Systems · Harnesses · Evals · Audits</span>
+              <span>Product Design · Apps · Audits · Consulting</span>
             </div>
           )}
 

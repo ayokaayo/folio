@@ -280,7 +280,7 @@ export default function Navigation() {
           <p
             className="font-mono text-[11px] tracking-[0.04em] text-text-tertiary"
           >
-            Design Systems · Harnesses · Evals · Audits
+            Product Design · Apps · Audits · Consulting
           </p>
         </div>
       </div>
