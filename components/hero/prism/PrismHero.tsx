@@ -503,7 +503,7 @@ export default function PrismHero({
             }
           >
             {showBadge && (
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-7 rounded-full border border-white/15 bg-[#050C0D]/55 backdrop-blur-md text-[11px] leading-none tracking-[0.05em] text-white/80">
+              <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 mb-7 rounded-full border border-white/15 bg-[#050C0D]/55 backdrop-blur-md text-[clamp(8px,2.6vw,10px)] sm:text-[11px] leading-none tracking-normal sm:tracking-[0.05em] text-white/80">
                 <span
                   className="inline-block w-1.5 h-1.5 rounded-full shrink-0"
                   style={{
