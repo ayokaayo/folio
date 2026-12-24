@@ -16,6 +16,12 @@ const nextConfig = {
       { source: '/img/xpdna/cover.jpg', destination: '/img/dna/cover-field-dark.jpg', permanent: true },
     ]
   },
+  async rewrites() {
+    return [
+      // Standalone client presentation: plain HTML in public/, outside the site's layout and sitemap.
+      { source: '/indemanatix', destination: '/indemanatix/index.html' },
+    ]
+  },
 }
 
 module.exports = nextConfig
